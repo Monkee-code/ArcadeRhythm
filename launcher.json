@@ -1187,7 +1187,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: at \"Initialize flash-ROM?\" press F2 (Test) and wait about 2 minutes, then F2 again; later starts go straight to the game. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "895jaa02"
@@ -1209,7 +1212,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: it checks its hard disk for about 2 minutes, then runs. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "753jaa11"
@@ -1231,7 +1237,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: at \"E150 backup data error\" press 1 (1P Start) to clear it. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "gc992-jac01",
@@ -1255,7 +1264,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: it checks its hard disk for about 2 minutes, then runs. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "803_ta_hdd"
@@ -1277,7 +1289,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: at \"Initialize flash-ROM?\" press F2 (Test) and wait about 4 minutes, then F2 again. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "886__d02"
@@ -1299,7 +1314,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: it installs itself from the disc for about 10 minutes (\"Installation completed\"): let it finish, close it and start it again, then press F2 (Test) at \"Cleared RTC-RAM\". In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "c07aaa02"
@@ -1321,7 +1339,13 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: at \"E150 backup RAM error\" press F2 (Test), move to All factory settings (Left Ctrl up, Left Alt down), press 1 (OK) and run it. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ],
+    "unverified": [
+     "ParaParaParadise's factory reset (its menu didn't take scripted key presses)"
+    ]
    },
    "chd": [
     "977jaa01",
@@ -1344,7 +1368,10 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: at \"E150 backup data error\" press F2 (Test), choose Backup clear with 1 (up) or 2 (down), press 1 and 2 together, then 1 for default settings. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "sources": [
+     "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
+    ]
    },
    "chd": [
     "gq974-ja c01",
