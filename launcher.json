@@ -79,6 +79,11 @@
    "color": "#e04050"
   },
   {
+   "id": "tools",
+   "name": "Song tools",
+   "color": "#5a8a6a"
+  },
+  {
    "id": "wish",
    "name": "To get",
    "color": "#5a6478"
@@ -803,7 +808,7 @@
      "touch"
     ],
     "players": "1",
-    "calib": "No timing setting in the game. RetroArch audio latency is 32 ms here (retroarch.cfg)",
+    "calib": "No timing setting in the game. ArcadeRhythm selects a RetroArch audio buffer automatically unless overridden",
     "how": "The mouse is the stylus: click and drag on the lower screen"
    },
    "crt": false
@@ -1339,12 +1344,12 @@
      "keyboard"
     ],
     "players": "1-2",
-    "how": "MAME's emulation: imperfect. Needs the ROM set and its disc image(s) (CHD) in ROMs/mame/<set>/. First start: at \"E150 backup RAM error\" press F2 (Test), move to All factory settings (Left Ctrl up, Left Alt down), press 1 (OK) and run it. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "how": "Fresh setup only, MAME 0.289. Back up NVRAM first. Wait for TEST MODE, then tap Service Mode (usually F2). Use short taps of P1 Buttons 1/2 to move and 1P Start to confirm. E150 needs All Factory Settings > Yes. E124 needs Sound Flash Init > Yes. Wait for OK before restarting. The 977jaa01 redump warning can remain even when the demo runs.",
     "sources": [
      "seen in MAME 0.289 on 2026-12-13 (first-start screens)"
     ],
     "unverified": [
-     "ParaParaParadise's factory reset (its menu didn't take scripted key presses)"
+     "physical sensors, sound and full gameplay"
     ]
    },
    "chd": [
@@ -1835,7 +1840,7 @@
      "mic"
     ],
     "players": "Several on one PC",
-    "needs": "Songs are not included: put song folders in PC/CloneHero/Songs (or set the folder in Settings)",
+    "needs": "Songs are not included: put song folders in PC/CloneHero/Songs (or set the folder in Settings), or download them with Bridge (Song tools tab)",
     "calib": "Settings > Calibration (audio and video)",
     "how": "CloneHero-Win-x64.zip from clonehero.net unzipped into PC/CloneHero",
     "sources": [
@@ -1862,9 +1867,9 @@
      "pad"
     ],
     "players": "1",
-    "how": "Download the Windows zip from its itch.io page and unzip it into PC/Funkin",
+    "how": "Unzip the Windows build from its itch.io page into PC/Funkin (the card starts PC/Funkin/Funkin.exe). Arrow keys or WASD; a gamepad's d-pad works too",
     "unverified": [
-     "the name of the exe inside the zip"
+     "gamepad support"
     ]
    }
   },
@@ -1885,11 +1890,31 @@
      "pad"
     ],
     "players": "1-2",
-    "needs": "Songs (simfile packs) are not included: put pack folders in PC/ITGmania/Songs",
+    "needs": "Songs (simfile packs) are not included: put pack folders in PC/ITGmania/Songs. Club Fantastic's free packs (wiki.clubfantastic.dance, the 9ms ITG version) are a good start",
     "calib": "Options has global offset and visual delay settings",
     "how": "The PC dance game. The portable zip (ITGmania-x-portable.zip) unzipped into PC/ITGmania; it keeps its settings there",
     "sources": [
      "github.com/itgmania/itgmania"
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "title": "Bridge (song downloader)",
+   "system": "tools",
+   "year": 2019,
+   "exe": "PC/Bridge/Bridge.exe",
+   "url": "https://github.com/Geomitron/Bridge/releases",
+   "crt": false,
+   "play": {
+    "players": "-",
+    "needs": "A mouse. Songs come from the Chorus Encore chart database (fan-made charts)",
+    "how": "Finds and downloads Clone Hero charts. Its library folder is set in its own settings: choose PC/CloneHero/Songs, then in YARG add that same folder under Settings > Songs so both games see the songs. Unpacked from the Windows installer on its GitHub release into PC/Bridge (nothing installed in Windows)",
+    "sources": [
+     "github.com/Geomitron/Bridge (GPL-3.0)"
+    ],
+    "unverified": [
+     "YARG's menu names"
     ]
    }
   },
@@ -1945,24 +1970,6 @@
     "unverified": [
      "Switch motion controls in Eden"
     ]
-   }
-  },
-  {
-   "id": "ravon",
-   "title": "RAVON",
-   "system": "wish",
-   "crt": false,
-   "get": {
-    "where": "?",
-    "how": "Not found on Steam or elsewhere in my search: tell me where it comes from",
-    "free": null,
-    "group": "pc"
-   },
-   "play": {
-    "best": [
-     "keyboard"
-    ],
-    "players": "?"
    }
   },
   {
@@ -2165,7 +2172,7 @@
    "crt": false,
    "get": {
     "where": "Konami (PC)",
-    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan. Also here: DDR 2nd Mix (MAME, needs its disc) and ITGmania",
+    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan. Also here: DDR 2nd Mix (MAME) and ITGmania",
     "free": null,
     "group": "arcade"
    },

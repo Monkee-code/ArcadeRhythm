@@ -2,7 +2,7 @@
 
 Made from the ArcadeFlight launcher. Games, emulators and settings live in launcher.json; games and paths only this
 PC has go in local-games.json. Browse by controller (gamepad, guitar, drums, real guitar, microphone, dance pad,
-Taiko drum, turntable, button controller, MIDI, keyboard, touch) or by kind of game; "Ready now" (Y, or P) shows
+Taiko drum, turntable, button controller, MIDI, keyboard, touch), by kind of game or by title (A-Z); "Ready now" (Y, or P) shows
 what can be played with what is plugged in at this moment.
 
 The menu is used with an Xbox-style controller or the keyboard (xpad.py says why instruments and dance pads never
@@ -34,6 +34,7 @@ import artwork  # noqa: E402
 import audio  # noqa: E402
 import crt  # noqa: E402
 import devices  # noqa: E402
+import ralatency  # noqa: E402
 import rsasio  # noqa: E402
 import screen  # noqa: E402
 import steam  # noqa: E402
@@ -62,6 +63,22 @@ GRID_TOP = 100
 ROW_STEP = TILE_H + GAP_Y
 CARD_W, CARD_H = 460, 270
 VIEWS = ("grid", "carousel")
+MODES = ("controller", "game", "title")  # browse by controller, by kind of game, or by title (A-Z)
+MODE_NAMES = {"controller": "by controller", "game": "by kind of game", "title": "by title (A-Z)"}
+
+
+def title_letter(title: str) -> str:
+    """The letter a game is filed under when browsing by title: its first letter or digit; '#' for a digit."""
+    for ch in title.upper():
+        if ch.isalpha():
+            return ch
+        if ch.isdigit():
+            return "#"
+    return "#"
+
+
+def title_key(title: str) -> str:
+    return "".join(ch for ch in title.lower() if ch.isalnum() or ch == " ").strip()
 
 BG = (11, 13, 19)
 TEXT = (236, 238, 244)
@@ -77,7 +94,7 @@ KIND_COLORS = {"pad": "#5a8ae0", "guitar": "#e0503c", "drums": "#e08a3c", "realg
                "mic": "#c050c0", "dancepad": "#3cc0a0", "taiko": "#e04070", "turntable": "#7d6bd6",
                "buttons": "#e0c03c", "midi": "#50a0c0", "keyboard": "#8a96aa", "touch": "#60c060", "motion": "#40b0b0"}
 GAME_TABS = [("all", "All games"), ("installed", "On this PC"), ("pc", "PC & Steam"), ("console", "Consoles"),
-             ("arcade", "Arcade"), ("wish", "To get")]
+             ("arcade", "Arcade"), ("wish", "To get"), ("tools", "Song tools")]
 CONSOLES = {"psx", "ps2", "psp", "ps3", "dreamcast", "nds", "gba", "wonderswan", "switch"}
 
 
@@ -282,7 +299,7 @@ def plan_launch(game: Game, emulators: dict, library: steam.Library | None = Non
     except (KeyError, IndexError, ValueError) as e:
         return LaunchPlan(None, None, f"Bad 'args' in launcher.json: {e}", "info")
     cwd = resolve_path(game.cwd or emu.get("cwd") or exe_dir, APP_DIR)
-    return LaunchPlan([str(exe_path), *args], cwd, None, "start", url=game.url, crt=crt_of(game, emulators))
+    return LaunchPlan([str(exe_path), *args], cwd, None, "start", folder=exe_dir, url=game.url, crt=crt_of(game, emulators))
 
 
 # ---------------------------------------------------------------------------
@@ -305,6 +322,8 @@ def kind_names(kinds: list) -> str:
 
 
 def ready_now(g: Game, plan: LaunchPlan | None, connected: set) -> bool:
+    if g.system == "tools":  # a song downloader isn't something to play
+        return False
     return bool(plan and plan.ready and controller_fit(g, connected) in ("best", "ok", "any"))
 
 
@@ -552,6 +571,10 @@ class App:
                 if any(k in g.best or k in g.ok for g in self.config.games):
                     tabs.append({"id": "kind:" + k, "name": devices.KINDS[k], "color": KIND_COLORS.get(k, "#777777"),
                                  "kind": k})
+        elif self.mode == "title":
+            tabs.append({"id": "az", "name": "All A-Z", "color": "#5a6478"})
+            for letter in sorted({title_letter(g.title) for g in self.config.games}):
+                tabs.append({"id": "letter:" + letter, "name": letter, "color": "#5a6478"})
         else:
             for tid, name in GAME_TABS:
                 tabs.append({"id": tid, "name": name, "color": "#5a6478"})
@@ -570,6 +593,10 @@ class App:
             inside = [g for g in games if k in g.best or k in g.ok]
             # best first, then the ones it also works with; what can start comes before what's missing
             return sorted(inside, key=lambda g: (k not in g.best, not self.plans[g.id].ready, g.system == "wish"))
+        if tid == "az":
+            return sorted(games, key=lambda g: title_key(g.title))
+        if tid.startswith("letter:"):
+            return sorted((g for g in games if title_letter(g.title) == tid[7:]), key=lambda g: title_key(g.title))
         if tid == "all":
             return list(games)
         if tid == "installed":
@@ -594,7 +621,7 @@ class App:
         self.view = st.get("view") if st.get("view") in VIEWS else self.config.settings.get("view", "grid")
         if self.view not in VIEWS:
             self.view = "grid"
-        if st.get("mode") in ("controller", "game") and st.get("mode") != self.mode:
+        if st.get("mode") in MODES and st.get("mode") != self.mode:
             self.mode = st["mode"]
             self.build_tabs()
         ids = [t["id"] for t in self.tabs]
@@ -685,6 +712,7 @@ class App:
             if plan.crt is not None or self.config.emulators.get(g.emulator or "", {}).get("crt"):
                 cmd += self.set_crt(g, plan)
             cmd += self.config.settings.get("extra_args_" + (g.emulator or ""), [])
+            cmd[1:1] = self.retroarch_args(g, cmd)
             if os.environ.get("ARCADERHYTHM_MUTE"):  # tests: start the game silent where the emulator can
                 cmd += self.config.emulators.get(g.emulator or "", {}).get("mute_args", [])
             try:
@@ -699,6 +727,28 @@ class App:
         self.running_game, self.state = g, "running"
         self.quit_held_for, self.run_time, self.closer = 0.0, 0.0, None
         self.set_window_visible(False)
+
+    def retroarch_args(self, g: Game, cmd: list, period_ms=None, threads=None) -> list:
+        """For a RetroArch game: picks its audio latency from this PC's sound setup (ralatency.py), writes it next
+        to retroarch.exe and returns the arguments that make RetroArch read it. [] for anything else."""
+        if not ralatency.is_retroarch(cmd):
+            return []
+        how = ralatency.setting(self.config.settings)
+        if how == "off":
+            return []
+        if how == "auto":
+            dev = self.sound if self.sound is not None else audio.default_output()  # not looked at yet
+            ms, why = ralatency.choose(dev, audio.output_period_ms() if period_ms is None else period_ms,
+                                       os.cpu_count() if threads is None else threads)
+        else:
+            ms, why = how, "set in the launcher settings"
+        try:
+            path = ralatency.write(Path(cmd[0]).parent, ms)
+        except OSError as e:
+            log(f"{g.id}: RetroArch audio latency not written: {e!r}")
+            return []
+        log(f"{g.id}: RetroArch audio latency {ms} ms ({why})")
+        return ["--appendconfig", str(path)]
 
     def set_crt(self, g: Game, plan: LaunchPlan) -> list:
         """Puts the CRT filter in place (only when it is on, and only for games from the tube-TV era) or takes it
@@ -868,7 +918,7 @@ class App:
         elif a == "ready":
             self.goto_tab(0)
         elif a == "switch":
-            self.mode = "game" if self.mode == "controller" else "controller"
+            self.mode = MODES[(MODES.index(self.mode) + 1) % len(MODES)]
             self.build_tabs()
             self.goto_tab(self.tab)
             self.save_state()
@@ -973,7 +1023,7 @@ class App:
     def menu_items(self) -> list:
         return [
             ("Back to the games", "resume"),
-            (f"Browse: {'by controller' if self.mode == 'controller' else 'by kind of game'} (Tab / X switches)",
+            (f"Browse: {MODE_NAMES[self.mode]} (Tab / X switches)",
              "switch"),
             (f"View: {self.view}", "view"),
             (f"CRT filter for old console and arcade games: {'on' if self.crt_on else 'off'}", "crt"),
@@ -1175,7 +1225,7 @@ class App:
 
     def draw_header(self):
         line, warn = audio.describe(self.sound) if self.sound is not None or self.dev_stamp >= 0 else ("", "")
-        mode = "By controller" if self.mode == "controller" else "By kind of game"
+        mode = MODE_NAMES[self.mode][0].upper() + MODE_NAMES[self.mode][1:]
         self.screen.blit(text(f"{mode}  ·  Tab / X: switch  ·  P / Y: ready now", 15, FAINT), (16, 8))
         if line:
             surf = text(line + (f"  ·  {warn}" if warn else ""), 15, AMBER if warn else FAINT)
@@ -1714,6 +1764,15 @@ def screenshots(out_dir: Path, fake: bool = True):
     shot("controllers", 2)
     app.state = "sound"
     shot("sound", 2)
+    app.state = "browse"
+    app.mode = "game"
+    app.browse_action("switch")
+    app.goto_tab([t["id"] for t in app.tabs].index("letter:S"))
+    shot("by_title_s")
+    app.mode = "controller"
+    app.browse_action("switch")
+    app.goto_tab([t["id"] for t in app.tabs].index("tools"))
+    shot("song_tools")
     app.state = "running"
     app.running_game = app.config.games[0]
     app.quit_held_for = 0.0

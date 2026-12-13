@@ -5,8 +5,8 @@ One fullscreen menu for rhythm games, sorted by the controller each one wants. (
 only the folder, the exe and the window title.)
 
 1. Run ArcadeRhythm.exe. Use it with an Xbox-style gamepad or the keyboard.
-   Gamepad: d-pad browse, A start, B menu, Y "Ready now", X switch between "by controller" and "by kind of game",
-   LB/RB tabs, Back a game's full page.
+   Gamepad: d-pad browse, A start, B menu, Y "Ready now", LB/RB tabs, Back a game's full page,
+   X switch between "by controller", "by kind of game" and "by title (A-Z)".
    Keyboard: arrows, Enter, Esc (menu), P (ready now), Tab (switch), I (info), Q/E (tabs), F11 (window).
 2. "Ready now" lists what you can play with what is plugged in right now. The tabs after it are the controllers:
    a green dot means that kind is plugged in. Each card shows its best controllers (filled = plugged in).

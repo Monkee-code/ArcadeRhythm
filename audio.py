@@ -147,6 +147,41 @@ def inputs() -> list:
     return _endpoints(E_CAPTURE)
 
 
+_IID_AUDIO_CLIENT = "1CB9AD4C-DBFA-4C32-B178-C2F568A703B2"
+
+
+def output_period_ms() -> float | None:
+    """The default playback device's own buffer period in ms (Windows' shared-mode period, usually 10), or None.
+    Asks the device's audio client for it without starting a stream, so nothing is opened or played."""
+    try:
+        enum = _enumerator()
+    except (AttributeError, OSError):
+        return None
+    if not enum:
+        return None
+    try:
+        dev = c_void_p()
+        if _call(enum, 4, E_RENDER, E_CONSOLE, byref(dev), argtypes=(c_uint, c_uint, POINTER(c_void_p))) != 0:
+            return None
+        try:
+            client = c_void_p()
+            if _call(dev, 3, byref(_guid(_IID_AUDIO_CLIENT)), 23, None, byref(client),  # IMMDevice::Activate
+                     argtypes=(c_void_p, ctypes.c_ulong, c_void_p, POINTER(c_void_p))) != 0:
+                return None
+            try:
+                default, minimum = ctypes.c_longlong(), ctypes.c_longlong()
+                if _call(client, 9, byref(default), byref(minimum),  # IAudioClient::GetDevicePeriod (100 ns units)
+                         argtypes=(POINTER(ctypes.c_longlong), POINTER(ctypes.c_longlong))) != 0:
+                    return None
+                return default.value / 10000 if default.value > 0 else None
+            finally:
+                _release(client)
+        finally:
+            _release(dev)
+    finally:
+        _release(enum)
+
+
 def outputs() -> list:
     return _endpoints(E_RENDER)
 

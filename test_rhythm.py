@@ -15,6 +15,7 @@ os.environ["SDL_AUDIODRIVER"] = "dummy"
 
 import audio  # noqa: E402
 import devices  # noqa: E402
+import ralatency  # noqa: E402
 import rsasio  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -421,6 +422,56 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(set(self.ids(app, "wish")), {"shop", "arcadeonly"})
         self.assertEqual(set(self.ids(app, "installed")), {"keys", "rs", "dance"})
 
+    def test_retroarch_latency_follows_the_sound_setup(self):
+        wired, bt, virt = (audio.classify(n) for n in ("Speakers (Realtek(R) Audio)", "Headphones (Bluetooth)",
+                                                       "Speakers (Steam Streaming Speakers)"))
+        self.assertEqual(ralatency.choose(wired, 10.0, 16)[0], 32)
+        self.assertEqual(ralatency.choose(wired, 3.0, 16)[0], 24)  # never below 24
+        self.assertEqual(ralatency.choose(wired, 10.0, 2)[0], 48)  # few CPU threads: more room
+        self.assertEqual(ralatency.choose(bt, 10.0, 16)[0], 64)
+        self.assertEqual(ralatency.choose(virt, None, 16)[0], 64)
+        self.assertEqual(ralatency.choose(None, None, None)[0], 64)
+        self.assertEqual(ralatency.choose(wired, 100.0, 16)[0], 128)  # never above 128
+        self.assertEqual(ralatency.setting({}), "auto")
+        self.assertEqual(ralatency.setting({"retroarch_latency": "off"}), "off")
+        self.assertEqual(ralatency.setting({"retroarch_latency": 40}), 40)
+        self.assertEqual(ralatency.setting({"retroarch_latency": 5}), 24)
+
+    def test_retroarch_start_gets_its_latency_file(self):
+        app = self.make([])
+        g = app.config.games[0]
+        with tempfile.TemporaryDirectory() as d:
+            exe = str(Path(d) / "retroarch.exe")
+            args = app.retroarch_args(g, [exe, "-L", "core.dll", "game.nds"], period_ms=10.0, threads=8)
+            self.assertEqual(args, ["--appendconfig", str(Path(d) / ralatency.FILE_NAME)])
+            self.assertIn('audio_latency = "32"', (Path(d) / ralatency.FILE_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(app.retroarch_args(g, [str(Path(d) / "mame.exe")]), [])
+            app.config.settings["retroarch_latency"] = "off"
+            self.assertEqual(app.retroarch_args(g, [exe]), [])
+            app.config.settings["retroarch_latency"] = 56
+            app.retroarch_args(g, [exe])
+            self.assertIn('audio_latency = "56"', (Path(d) / ralatency.FILE_NAME).read_text(encoding="utf-8"))
+
+    def test_browse_by_title(self):
+        app = self.make([])
+        app.browse_action("switch")
+        app.browse_action("switch")
+        self.assertEqual(app.mode, "title")
+        tabs = [t["id"] for t in app.tabs]
+        self.assertEqual(tabs[:2], ["ready", "az"])
+        everything = self.ids(app, "az")
+        self.assertEqual(len(everything), len(app.config.games))
+        titles = [next(g.title for g in app.config.games if g.id == i) for i in everything]
+        self.assertEqual(titles, sorted(titles, key=rl.title_key))
+        for t in tabs[2:]:
+            for gid in self.ids(app, t):
+                g = next(g for g in app.config.games if g.id == gid)
+                self.assertEqual(rl.title_letter(g.title), t[7:])
+        app.browse_action("switch")
+        self.assertEqual(app.mode, "controller")
+        self.assertEqual(rl.title_letter("'Splosion Man"), "S")
+        self.assertEqual(rl.title_letter("2 Lines"), "#")
+
     def test_gamepad_navigates_dance_pad_does_not(self):
         app = self.make([])
         app.goto_tab([t["id"] for t in app.tabs].index("kind:pad"))
@@ -620,7 +671,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for g in data["games"]:
             p = g.get("play", {})
-            self.assertTrue(p.get("best"), g["id"])
+            self.assertTrue(p.get("best") or g.get("system") == "tools", g["id"])  # a tool has no best controller
             for k in p.get("best", []) + p.get("ok", []):
                 self.assertIn(k, devices.KINDS, g["id"])
             self.assertTrue(g.get("link") or g.get("emulator") or g.get("get") or g.get("exe_hint") or g.get("exe"), g["id"])
@@ -643,6 +694,17 @@ class ConfigTests(unittest.TestCase):
             low = (HERE / f).read_text(encoding="utf-8", errors="replace").lower()
             for w in words:
                 self.assertNotIn(w, low, f)
+
+    def test_local_copy_uses_its_own_folder(self):
+        game = rl.Game.from_dict(dict(id='local', title='Local', system='pc', exe='local-test.exe',
+                                      rs_asio=True, args=['{launcher_dir}/songs']))
+        exe = rl.APP_DIR / game.exe
+        exe.touch()
+        plan = rl.plan_launch(game, {})
+        self.assertEqual(plan.action, 'start')
+        self.assertEqual(plan.folder, exe.parent)
+        self.assertEqual(plan.cwd, exe.parent)
+        self.assertEqual(Path(plan.cmd[1]), rl.APP_DIR / 'songs')
 
     def test_local_games_change_a_game(self):
         d = Path(tempfile.mkdtemp(dir=TMP))
