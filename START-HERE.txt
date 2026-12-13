@@ -1,0 +1,27 @@
+ArcadeRhythm
+============
+
+One fullscreen menu for rhythm games, sorted by the controller each one wants. (The name can be changed: it is
+only the folder, the exe and the window title.)
+
+1. Run ArcadeRhythm.exe. Use it with an Xbox-style gamepad or the keyboard.
+   Gamepad: d-pad browse, A start, B menu, Y "Ready now", X switch between "by controller" and "by kind of game",
+   LB/RB tabs, Back a game's full page.
+   Keyboard: arrows, Enter, Esc (menu), P (ready now), Tab (switch), I (info), Q/E (tabs), F11 (window).
+2. "Ready now" lists what you can play with what is plugged in right now. The tabs after it are the controllers:
+   a green dot means that kind is plugged in. Each card shows its best controllers (filled = plugged in).
+3. Close a game: hold Esc for 2 seconds, or Back + Start for 3 seconds. Or quit it as usual.
+4. The top right shows where the sound goes. Wireless headsets add delay: plug in
+   wired headphones or calibrate each game (its card says where).
+5. Menu > Controllers connected: what the launcher sees. If it guessed a device wrong, left/right fixes it.
+
+Folders
+  Emulators\   the emulators, copied for this launcher (their settings here are separate from ES-DE's)
+  ROMs\        the console and arcade games, copied
+  art\         your own pictures for cards: art\<game id>.png (Steam games use Steam's own picture)
+  Docs\        STATUS.md (what works), CONTROLLER-SETUP.md (each game and controller), GAMES-TO-GET.md
+  launcher.json        the games and emulators
+  local-games.json     this PC's own games and paths (for example a program outside this folder)
+  controllers.json     what you told the launcher about your controllers
+
+When something goes wrong, launcher.log beside the exe says what happened.

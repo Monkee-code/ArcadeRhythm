@@ -1,0 +1,2363 @@
+{
+ "_about": "ArcadeRhythm: games, emulators and settings. Paths are from this file's folder. Games only one PC has, and paths to programs outside this folder, go in local-games.json (same format; its entries with an id already here change that game).",
+ "settings": {
+  "start_fullscreen": true,
+  "crt": false,
+  "exit_hold_seconds": 2.0,
+  "pad_exit_hold_seconds": 3.0,
+  "view": "grid"
+ },
+ "kinds_order": [
+  "pad",
+  "guitar",
+  "drums",
+  "realguitar",
+  "mic",
+  "dancepad",
+  "taiko",
+  "turntable",
+  "buttons",
+  "midi",
+  "keyboard",
+  "touch",
+  "motion"
+ ],
+ "systems": [
+  {
+   "id": "pc",
+   "name": "PC",
+   "color": "#3c8ce0"
+  },
+  {
+   "id": "arcade",
+   "name": "Arcade",
+   "color": "#e0503c"
+  },
+  {
+   "id": "psx",
+   "name": "PlayStation",
+   "color": "#7d6bd6"
+  },
+  {
+   "id": "ps2",
+   "name": "PlayStation 2",
+   "color": "#4a5bd0"
+  },
+  {
+   "id": "psp",
+   "name": "PSP",
+   "color": "#5a6a8a"
+  },
+  {
+   "id": "ps3",
+   "name": "PlayStation 3",
+   "color": "#2f3e8f"
+  },
+  {
+   "id": "dreamcast",
+   "name": "Dreamcast",
+   "color": "#e08a3c"
+  },
+  {
+   "id": "nds",
+   "name": "Nintendo DS",
+   "color": "#b0b8c8"
+  },
+  {
+   "id": "gba",
+   "name": "Game Boy Advance",
+   "color": "#6a4fc0"
+  },
+  {
+   "id": "wonderswan",
+   "name": "WonderSwan",
+   "color": "#8a9a5a"
+  },
+  {
+   "id": "switch",
+   "name": "Switch",
+   "color": "#e04050"
+  },
+  {
+   "id": "wish",
+   "name": "To get",
+   "color": "#5a6478"
+  }
+ ],
+ "emulators": {
+  "mame": {
+   "name": "MAME 0.289",
+   "exe": "Emulators/MAME/mame.exe",
+   "romdir": [
+    "../../ROMs/mame"
+   ],
+   "rom_ext": [
+    ".7z",
+    ".zip"
+   ],
+   "check_rom": true,
+   "args": [
+    "{rom}",
+    "-rompath",
+    "{romdirs}",
+    "-skip_gameinfo"
+   ],
+   "mute_args": [
+    "-volume",
+    "-32"
+   ],
+   "crt": {
+    "dll": "opengl32.dll",
+    "lines": 240,
+    "args": [
+     "-video",
+     "opengl"
+    ]
+   },
+   "url": "https://www.mamedev.org"
+  },
+  "flycast": {
+   "name": "Flycast",
+   "exe": "Emulators/Flycast/flycast.exe",
+   "romdir": [
+    "../../ROMs/dreamcast"
+   ],
+   "rom_ext": [
+    ".chd",
+    ".gdi",
+    ".cdi"
+   ],
+   "check_rom": true,
+   "args": [
+    "{rom_file}"
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480
+   },
+   "url": "https://github.com/flyinghead/flycast"
+  },
+  "flycast-naomi": {
+   "name": "Flycast (NAOMI)",
+   "exe": "Emulators/Flycast/flycast.exe",
+   "romdir": [
+    "../../ROMs/naomi"
+   ],
+   "rom_ext": [
+    ".zip",
+    ".7z"
+   ],
+   "check_rom": true,
+   "args": [
+    "{rom_file}"
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 480
+   },
+   "url": "https://github.com/flyinghead/flycast"
+  },
+  "duckstation": {
+   "name": "DuckStation",
+   "exe": "Emulators/DuckStation/duckstation-qt-x64-ReleaseLTCG.exe",
+   "romdir": [
+    "../../ROMs/psx"
+   ],
+   "rom_ext": [
+    ".chd",
+    ".cue",
+    ".m3u"
+   ],
+   "check_rom": true,
+   "args": [
+    "-batch",
+    "-fullscreen",
+    "--",
+    "{rom_file}"
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 240
+   },
+   "url": "https://github.com/stenzek/duckstation"
+  },
+  "pcsx2": {
+   "name": "PCSX2",
+   "exe": "Emulators/PCSX2/pcsx2-qt.exe",
+   "romdir": [
+    "../../ROMs/ps2"
+   ],
+   "rom_ext": [
+    ".chd",
+    ".iso"
+   ],
+   "check_rom": true,
+   "args": [
+    "-batch",
+    "-fullscreen",
+    "--",
+    "{rom_file}"
+   ],
+   "crt": {
+    "dll": "dxgi.dll",
+    "lines": 448
+   },
+   "url": "https://pcsx2.net"
+  },
+  "ppsspp": {
+   "name": "PPSSPP",
+   "exe": "Emulators/PPSSPP/PPSSPPWindows64.exe",
+   "romdir": [
+    "../../ROMs/psp"
+   ],
+   "rom_ext": [
+    ".chd",
+    ".iso",
+    ".cso"
+   ],
+   "check_rom": true,
+   "args": [
+    "--fullscreen",
+    "{rom_file}"
+   ],
+   "url": "https://www.ppsspp.org"
+  },
+  "ra-melonds": {
+   "name": "RetroArch (melonDS DS)",
+   "exe": "Emulators/RetroArch/retroarch.exe",
+   "romdir": [
+    "../../ROMs/nds"
+   ],
+   "rom_ext": [
+    ".nds"
+   ],
+   "check_rom": true,
+   "args": [
+    "-L",
+    "{exe_dir}/cores/melondsds_libretro.dll",
+    "{rom_file}"
+   ],
+   "url": "https://www.retroarch.com"
+  },
+  "ra-mgba": {
+   "name": "RetroArch (mGBA)",
+   "exe": "Emulators/RetroArch/retroarch.exe",
+   "romdir": [
+    "../../ROMs/gba"
+   ],
+   "rom_ext": [
+    ".gba"
+   ],
+   "check_rom": true,
+   "args": [
+    "-L",
+    "{exe_dir}/cores/mgba_libretro.dll",
+    "{rom_file}"
+   ],
+   "url": "https://www.retroarch.com"
+  },
+  "ra-wswan": {
+   "name": "RetroArch (Mednafen WonderSwan)",
+   "exe": "Emulators/RetroArch/retroarch.exe",
+   "romdir": [
+    "../../ROMs/wonderswan"
+   ],
+   "rom_ext": [
+    ".ws",
+    ".wsc"
+   ],
+   "check_rom": true,
+   "args": [
+    "-L",
+    "{exe_dir}/cores/mednafen_wswan_libretro.dll",
+    "{rom_file}"
+   ],
+   "url": "https://www.retroarch.com"
+  },
+  "eden": {
+   "name": "Eden",
+   "exe": "Emulators/Eden/eden.exe",
+   "romdir": [
+    "../../ROMs/switch"
+   ],
+   "rom_ext": [
+    ".nsp",
+    ".xci"
+   ],
+   "check_rom": true,
+   "args": [
+    "-f",
+    "-g",
+    "{rom_file}"
+   ],
+   "url": "https://eden-emu.dev"
+  },
+  "rpcs3": {
+   "name": "RPCS3",
+   "exe": "Emulators/RPCS3/rpcs3.exe",
+   "args": [
+    "--no-gui",
+    "--fullscreen",
+    "{file}"
+   ],
+   "url": "https://rpcs3.net"
+  }
+ },
+ "games": [
+  {
+   "id": "rocksmith2014",
+   "title": "Rocksmith 2014 Edition Remastered",
+   "system": "pc",
+   "year": 2014,
+   "link": "steam://rungameid/221680",
+   "play": {
+    "best": [
+     "realguitar"
+    ],
+    "players": "1-2 on one PC (two cables, or two inputs of an audio interface)",
+    "needs": "A Rocksmith Real Tone Cable, or an audio interface with an ASIO driver through RS_ASIO (third-party mod): the launcher asks which when the game starts",
+    "calib": "The game has you tune each string and set your guitar's level at the start of a session. Its sound delay is set in Rocksmith.ini (LatencyBuffer), not in a menu",
+    "sound": "Exclusive mode is set in Rocksmith.ini (ExclusiveMode, Win32UltraLowLatencyMode); the launcher never changes it. ASIO through RS_ASIO, which needs both set to 1",
+    "how": "When it starts, choose Real Tone Cable (the game as it comes) or Audio interface: the launcher then copies RS_ASIO (from Tools/RS_ASIO) into the game's folder with RS_ASIO.ini set to the first 32-bit ASIO driver it finds, and takes it away again when you choose the cable. The guitar goes in the interface's input 1 (Channel=0 in RS_ASIO.ini; input 2 is Channel=1). Use wired headphones or speakers: wireless ones add delay",
+    "sources": [
+     "Rocksmith.ini (the game's settings file)",
+     "RS_ASIO README, github.com/mdias/rs_asio"
+    ],
+    "unverified": [
+     "that the game has no audio/video offset menu",
+     "RS_ASIO with a real audio interface and guitar"
+    ]
+   },
+   "crt": false,
+   "rs_asio": true
+  },
+  {
+   "id": "divamegamix",
+   "title": "Hatsune Miku: Project DIVA Mega Mix+",
+   "system": "pc",
+   "year": 2022,
+   "link": "steam://rungameid/1761390",
+   "play": {
+    "best": [
+     "buttons",
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "calib": "A timing setting in the game's options (not checked)",
+    "sound": "Not checked",
+    "how": "Gamepads work through Steam Input. Hori's Project DIVA controllers (USB 0F0D:013C, 0F0D:00FB) are reported to work",
+    "sources": [
+     "its Steam store page",
+     "ValveSoftware/Proton issue 5982 (controller ids)"
+    ],
+    "unverified": [
+     "timing setting",
+     "sound modes"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "musynx",
+   "title": "MUSYNX",
+   "system": "pc",
+   "year": 2018,
+   "link": "steam://rungameid/952040",
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1",
+    "calib": "Where its timing/offset setting is was not checked",
+    "how": "Four- and six-key modes: the keyboard is the natural controller; a gamepad works too",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "offset setting"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "spinrhythm",
+   "title": "Spin Rhythm XD",
+   "system": "pc",
+   "year": 2020,
+   "link": "steam://rungameid/1058830",
+   "play": {
+    "best": [
+     "turntable"
+    ],
+    "ok": [
+     "pad",
+     "keyboard",
+     "motion"
+    ],
+    "players": "1-2 (split-screen versus)",
+    "calib": "OPTIONS > SETTINGS has the input and timing settings",
+    "how": "DJ decks (MIDI): OPTIONS > SETTINGS > INPUT, bind Spin Wheel and Grab/Tap Wheel; touch-sensitive jog wheels are recommended; Native Instruments decks must be in MIDI mode. VR through OpenXR",
+    "sources": [
+     "its Steam store page",
+     "official MIDI guide, spinrhythmgame.com/spin-rhythm-xd-midi-guide"
+    ],
+    "unverified": [
+     "name of the timing setting"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "audiosurf",
+   "title": "Audiosurf",
+   "system": "pc",
+   "year": 2008,
+   "link": "steam://rungameid/12900",
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1",
+    "how": "Rides a track built from your own music files: pick a song from your PC when it starts",
+    "sources": [
+     "its Steam store page"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "audiosurf2",
+   "title": "Audiosurf 2",
+   "system": "pc",
+   "year": 2015,
+   "link": "steam://rungameid/235800",
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1-2 (shared screen)",
+    "how": "Mouse or gamepad; builds tracks from your own music",
+    "sources": [
+     "its Steam store page (Controller, Mouse Only and shared/split screen tags)"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "djmaxrespectv",
+   "title": "DJMAX RESPECT V",
+   "system": "pc",
+   "year": 2020,
+   "link": "steam://rungameid/960170",
+   "play": {
+    "best": [
+     "buttons",
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1 (online versus)",
+    "calib": "Judgement and sync settings in the game's options (names not checked)",
+    "how": "Keyboard or a button controller; gamepads work",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "sync setting names"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "geometrydash",
+   "title": "Geometry Dash",
+   "system": "pc",
+   "year": 2013,
+   "link": "steam://rungameid/322170",
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "necrodancer",
+   "title": "Crypt of the NecroDancer",
+   "system": "pc",
+   "year": 2015,
+   "link": "steam://rungameid/247080",
+   "play": {
+    "best": [
+     "dancepad",
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1-2 (local co-op)",
+    "calib": "The game has a calibration screen for audio/video delay (not checked)",
+    "how": "Dance pads are supported by the game itself (set them up in its options)",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "dance pad menu",
+     "calibration screen"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "sayonarawildhearts",
+   "title": "Sayonara Wild Hearts",
+   "system": "pc",
+   "year": 2019,
+   "link": "steam://rungameid/1122720",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "luminesremastered",
+   "title": "LUMINES REMASTERED",
+   "system": "pc",
+   "year": 2018,
+   "link": "steam://rungameid/851670",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1-2 (local versus)",
+    "sources": [
+     "its Steam store page"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "rezinfinite",
+   "title": "Rez Infinite",
+   "system": "pc",
+   "year": 2017,
+   "link": "steam://rungameid/636450",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "motion"
+    ],
+    "players": "1",
+    "how": "VR headsets are supported",
+    "sources": [
+     "its Steam store page"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "yarg",
+   "title": "YARG (Yet Another Rhythm Game)",
+   "system": "pc",
+   "year": 2023,
+   "exe_hint": "YARG.exe: installed by YARC Launcher; its path goes in local-games.json",
+   "url": "https://yarg.in",
+   "crt": false,
+   "play": {
+    "best": [
+     "guitar",
+     "drums",
+     "mic",
+     "midi"
+    ],
+    "ok": [
+     "keyboard",
+     "pad"
+    ],
+    "players": "Several on one PC, each with a controller",
+    "needs": "Songs: YARC Launcher downloads the official setlist; your own songs go in Settings > Songs",
+    "calib": "Settings > Calibration: audio and video calibration ('Open calibrator')",
+    "sound": "No ASIO option seen. Settings has 'account for hardware latency', playback buffer length, VSync and an FPS cap",
+    "how": "Started directly with YARC Launcher's download folder, so it finds the official setlist. Plastic guitars and drums (XInput, or PS3/Wii ones), e-drums and MIDI keyboards (MIDI), microphones",
+    "sources": [
+     "YARG README, github.com/YARC-Official/YARG",
+     "YARG source: PathHelper.cs, CommandLineArgs.cs"
+    ]
+   }
+  },
+  {
+   "id": "parappa",
+   "title": "PaRappa the Rapper",
+   "system": "psx",
+   "year": 1997,
+   "emulator": "duckstation",
+   "rom": "parappa the rapper (usa) (en,fr,de,es,it)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "calib": "The game has no timing setting. DuckStation: Settings > Audio has the output latency",
+    "how": "Gamepad: the face buttons follow the teacher's rhythm"
+   }
+  },
+  {
+   "id": "vibribbon",
+   "title": "Vib-Ribbon",
+   "system": "psx",
+   "year": 1999,
+   "emulator": "duckstation",
+   "rom": "Vib-Ribbon (NTSC)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "calib": "No timing setting in the game. DuckStation: Settings > Audio has the output latency"
+   }
+  },
+  {
+   "id": "gitarooman",
+   "title": "Gitaroo Man",
+   "system": "ps2",
+   "year": 2001,
+   "emulator": "pcsx2",
+   "rom": "Gitaroo Man (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-2 (versus)",
+    "calib": "No timing setting found. PCSX2: Settings > Audio has the latency",
+    "how": "Left stick aims along the line, face buttons play",
+    "unverified": [
+     "timing setting"
+    ]
+   }
+  },
+  {
+   "id": "patapon1",
+   "title": "Patapon",
+   "system": "psp",
+   "year": 2007,
+   "emulator": "ppsspp",
+   "rom": "Patapon (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "calib": "PPSSPP: Settings > Audio has the audio latency (not checked)",
+    "how": "The four face buttons are the four drums",
+    "unverified": [
+     "PPSSPP latency setting name"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "patapon2",
+   "title": "Patapon 2",
+   "system": "psp",
+   "year": 2008,
+   "emulator": "ppsspp",
+   "rom": "Patapon 2 (USA) (En,Fr,Es) (PSN & Store)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "calib": "PPSSPP: Settings > Audio has the audio latency (not checked)",
+    "how": "The four face buttons are the four drums",
+    "unverified": [
+     "PPSSPP latency setting name"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "patapon3",
+   "title": "Patapon 3",
+   "system": "psp",
+   "year": 2011,
+   "emulator": "ppsspp",
+   "rom": "Patapon 3 (USA) (En,Fr,Es,Pt)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "calib": "PPSSPP: Settings > Audio has the audio latency (not checked)",
+    "how": "The four face buttons are the four drums",
+    "unverified": [
+     "PPSSPP latency setting name"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "lumines",
+   "title": "Lumines: Puzzle Fusion",
+   "system": "psp",
+   "year": 2004,
+   "emulator": "ppsspp",
+   "rom": "Lumines - Puzzle Fusion (USA) (En,Ja)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1"
+   },
+   "crt": false
+  },
+  {
+   "id": "lumines2",
+   "title": "Lumines II",
+   "system": "psp",
+   "year": 2006,
+   "emulator": "ppsspp",
+   "rom": "Lumines II (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1"
+   },
+   "crt": false
+  },
+  {
+   "id": "everyextendextra",
+   "title": "Every Extend Extra",
+   "system": "psp",
+   "year": 2006,
+   "emulator": "ppsspp",
+   "rom": "Every Extend Extra (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1"
+   },
+   "crt": false
+  },
+  {
+   "id": "beaterator",
+   "title": "Beaterator",
+   "system": "psp",
+   "year": 2009,
+   "emulator": "ppsspp",
+   "rom": "Beaterator (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "how": "A music maker more than a rhythm game"
+   },
+   "crt": false
+  },
+  {
+   "id": "elitebeatagents",
+   "title": "Elite Beat Agents",
+   "system": "nds",
+   "year": 2006,
+   "emulator": "ra-melonds",
+   "rom": "Elite Beat Agents (USA)",
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1",
+    "calib": "No timing setting in the game. RetroArch audio latency is 32 ms here (retroarch.cfg)",
+    "how": "The mouse is the stylus: click and drag on the lower screen"
+   },
+   "crt": false
+  },
+  {
+   "id": "rhythmheavends",
+   "title": "Rhythm Heaven",
+   "system": "nds",
+   "year": 2008,
+   "emulator": "ra-melonds",
+   "rom": "Rhythm Heaven (USA)",
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1",
+    "how": "The mouse is the stylus (tap and flick). The DS is held like a book in this game: the screens are shown turned (melonDS DS 'rotate-left' layout)",
+    "unverified": [
+     "the turned layout matches the game's book-style hold"
+    ]
+   },
+   "crt": false
+  },
+  {
+   "id": "electroplankton",
+   "title": "Electroplankton",
+   "system": "nds",
+   "year": 2006,
+   "emulator": "ra-melonds",
+   "rom": "Electroplankton (USA)",
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1",
+    "how": "A music toy: the mouse is the stylus"
+   },
+   "crt": false
+  },
+  {
+   "id": "rhythmtengoku",
+   "title": "Rhythm Tengoku",
+   "system": "gba",
+   "year": 2006,
+   "emulator": "ra-mgba",
+   "rom": "Rhythm Tengoku (Japan) (Rev 1)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "how": "Japanese only. Uses the A button and the d-pad"
+   },
+   "crt": false
+  },
+  {
+   "id": "beatmaniaws",
+   "title": "beatmania for WonderSwan",
+   "system": "wonderswan",
+   "year": 2000,
+   "emulator": "ra-wswan",
+   "rom": "beatmania for WonderSwan (Japan)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "how": "Japanese only"
+   },
+   "crt": false
+  },
+  {
+   "id": "sambadeamigodc",
+   "title": "Samba de Amigo",
+   "system": "dreamcast",
+   "year": 2000,
+   "emulator": "flycast",
+   "rom": "Samba de Amigo (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-2",
+    "how": "Made for maracas; with a gamepad the sticks and buttons stand in for them",
+    "unverified": [
+     "maracas support in Flycast"
+    ]
+   }
+  },
+  {
+   "id": "spacechannel5",
+   "title": "Space Channel 5",
+   "system": "dreamcast",
+   "year": 1999,
+   "emulator": "flycast",
+   "rom": "Space Channel 5 (USA)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "coolcooltoon",
+   "title": "Cool Cool Toon",
+   "system": "dreamcast",
+   "year": 2000,
+   "emulator": "flycast",
+   "rom": "Cool Cool Toon (Japan)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-2",
+    "how": "Japanese only. Sticks and buttons follow the notes"
+   }
+  },
+  {
+   "id": "cadenceofhyrule",
+   "title": "Cadence of Hyrule",
+   "system": "switch",
+   "year": 2019,
+   "emulator": "eden",
+   "rom": "Cadence of Hyrule - Crypt of the NecroDancer (USA, Europe)",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1-2 (local co-op)",
+    "how": "First time: in Eden, Emulation > Configure > Controls, choose your controller for player 1 (the copied settings use the keyboard). Eden reads .nsp and .xci files, not compressed .nsz ones: the free nsz tool (github.com/nicoboss/nsz) turns an .nsz back into an .nsp"
+   },
+   "crt": false
+  },
+  {
+   "id": "luminessupernova",
+   "title": "LUMINES Supernova",
+   "system": "ps3",
+   "year": 2008,
+   "emulator": "rpcs3",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-2"
+   },
+   "crt": false,
+   "file": "dev_hdd0/game/NPUB30048/USRDIR/EBOOT.BIN"
+  },
+  {
+   "id": "childofeden",
+   "title": "Child of Eden",
+   "system": "ps3",
+   "year": 2011,
+   "emulator": "rpcs3",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1",
+    "how": "Gamepad (the PlayStation Move and Kinect ways are not set up)"
+   },
+   "crt": false,
+   "file": "games/Child of Eden [BLUS30669]/PS3_GAME/USRDIR/EBOOT.BIN"
+  },
+  {
+   "id": "rockn",
+   "title": "Rock'n Tread",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "mame",
+   "rom": "rockn",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "dancepad"
+    ],
+    "players": "1-2",
+    "how": "Jaleco music game. MAME's emulation: good. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "unverified": [
+     "which controls each game uses"
+    ]
+   }
+  },
+  {
+   "id": "rockn2",
+   "title": "Rock'n Tread 2",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "mame",
+   "rom": "rockn2",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "dancepad"
+    ],
+    "players": "1-2",
+    "how": "Jaleco music game. MAME's emulation: good. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "unverified": [
+     "which controls each game uses"
+    ]
+   }
+  },
+  {
+   "id": "rockn3",
+   "title": "Rock'n 3",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "mame",
+   "rom": "rockn3",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "dancepad"
+    ],
+    "players": "1-2",
+    "how": "Jaleco music game. MAME's emulation: good. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "unverified": [
+     "which controls each game uses"
+    ]
+   }
+  },
+  {
+   "id": "rockn4",
+   "title": "Rock'n 4",
+   "system": "arcade",
+   "year": 2000,
+   "emulator": "mame",
+   "rom": "rockn4",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "dancepad"
+    ],
+    "players": "1-2",
+    "how": "Jaleco music game. MAME's emulation: good. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "unverified": [
+     "which controls each game uses"
+    ]
+   }
+  },
+  {
+   "id": "rocknms",
+   "title": "Rock'n MegaSession",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "mame",
+   "rom": "rocknms",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "dancepad"
+    ],
+    "players": "1-2",
+    "how": "Jaleco music game. MAME's emulation: imperfect. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them",
+    "unverified": [
+     "which controls each game uses"
+    ]
+   }
+  },
+  {
+   "id": "samba",
+   "title": "Samba de Amigo (arcade)",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "flycast-naomi",
+   "rom": "samba",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-2",
+    "how": "Arcade maracas; a gamepad stands in for them"
+   }
+  },
+  {
+   "id": "samba2k",
+   "title": "Samba de Amigo ver. 2000",
+   "system": "arcade",
+   "year": 2000,
+   "emulator": "flycast-naomi",
+   "rom": "samba2k",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-2",
+    "how": "Arcade maracas; a gamepad stands in for them"
+   }
+  },
+  {
+   "id": "crackndj",
+   "title": "Cracking DJ",
+   "system": "arcade",
+   "year": 2000,
+   "emulator": "flycast-naomi",
+   "rom": "crackndj",
+   "play": {
+    "best": [
+     "turntable",
+     "pad"
+    ],
+    "players": "1-2",
+    "how": "Arcade turntables and buttons; on a gamepad the sticks are the turntables",
+    "unverified": [
+     "control layout in Flycast"
+    ]
+   }
+  },
+  {
+   "id": "crakndj2",
+   "title": "Cracking DJ part 2",
+   "system": "arcade",
+   "year": 2001,
+   "emulator": "flycast-naomi",
+   "rom": "crakndj2",
+   "play": {
+    "best": [
+     "turntable",
+     "pad"
+    ],
+    "players": "1-2",
+    "how": "Arcade turntables and buttons; on a gamepad the sticks are the turntables",
+    "unverified": [
+     "control layout in Flycast"
+    ]
+   }
+  },
+  {
+   "id": "rhytngk",
+   "title": "Rhythm Tengoku (arcade)",
+   "system": "arcade",
+   "year": 2007,
+   "emulator": "flycast-naomi",
+   "rom": "rhytngk",
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "how": "Two buttons. Japanese only"
+   }
+  },
+  {
+   "id": "ddr2m",
+   "title": "Dance Dance Revolution 2nd Mix",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "mame",
+   "rom": "ddr2m",
+   "play": {
+    "best": [
+     "dancepad"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "895jaa02"
+   ]
+  },
+  {
+   "id": "bm1stmix",
+   "title": "beatmania",
+   "system": "arcade",
+   "year": 1997,
+   "emulator": "mame",
+   "rom": "bm1stmix",
+   "play": {
+    "best": [
+     "turntable"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "753jaa11"
+   ]
+  },
+  {
+   "id": "bmiidx3",
+   "title": "beatmania IIDX 3rd style",
+   "system": "arcade",
+   "year": 2000,
+   "emulator": "mame",
+   "rom": "bmiidx3",
+   "play": {
+    "best": [
+     "turntable"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "gc992-jac01",
+    "gc992-jaa04",
+    "992hdda01"
+   ]
+  },
+  {
+   "id": "popn1",
+   "title": "pop'n music",
+   "system": "arcade",
+   "year": 1998,
+   "emulator": "mame",
+   "rom": "popn1",
+   "play": {
+    "best": [
+     "buttons"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "803_ta_hdd"
+   ]
+  },
+  {
+   "id": "gtrfrks",
+   "title": "GuitarFreaks",
+   "system": "arcade",
+   "year": 1999,
+   "emulator": "mame",
+   "rom": "gtrfrks",
+   "play": {
+    "best": [
+     "guitar"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "886__d02"
+   ]
+  },
+  {
+   "id": "pcnfrk7m",
+   "title": "Percussion Freaks 7th Mix (DrumMania)",
+   "system": "arcade",
+   "year": 2002,
+   "emulator": "mame",
+   "rom": "pcnfrk7m",
+   "play": {
+    "best": [
+     "drums"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "c07aaa02"
+   ]
+  },
+  {
+   "id": "ppp",
+   "title": "ParaParaParadise",
+   "system": "arcade",
+   "year": 2000,
+   "emulator": "mame",
+   "rom": "ppp",
+   "play": {
+    "best": [
+     "motion"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "977jaa01",
+    "977jaa02"
+   ]
+  },
+  {
+   "id": "kbm",
+   "title": "Keyboardmania",
+   "system": "arcade",
+   "year": 2000,
+   "emulator": "mame",
+   "rom": "kbm",
+   "play": {
+    "best": [
+     "midi"
+    ],
+    "ok": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "MAME's emulation: imperfect. The ROM set is here; the disc image is not. In MAME press Tab for its menu: Input (this machine) to put the buttons where you want them"
+   },
+   "chd": [
+    "gq974-ja c01",
+    "gq974-ja a02"
+   ]
+  },
+  {
+   "id": "musedash",
+   "title": "Muse Dash",
+   "system": "wish",
+   "year": 2019,
+   "link": "steam://rungameid/774171",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard",
+     "pad"
+    ],
+    "ok": [
+     "touch"
+    ],
+    "players": "1-2 (local co-op)",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "adofai",
+   "title": "A Dance of Fire and Ice",
+   "system": "wish",
+   "year": 2019,
+   "link": "steam://rungameid/977950",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1-4 (local co-op)",
+    "calib": "Has a calibration screen for input timing",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "co-op player count"
+    ]
+   }
+  },
+  {
+   "id": "quaver",
+   "title": "Quaver",
+   "system": "wish",
+   "year": 2020,
+   "link": "steam://rungameid/980610",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Free on Steam",
+    "free": true,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "buttons",
+     "pad"
+    ],
+    "players": "1 (online)",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "rhythmdoctor",
+   "title": "Rhythm Doctor",
+   "system": "wish",
+   "year": 2021,
+   "link": "steam://rungameid/774181",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1-2 (local co-op)",
+    "calib": "Has a calibration screen",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "calibration"
+    ]
+   }
+  },
+  {
+   "id": "everhood",
+   "title": "Everhood",
+   "system": "wish",
+   "year": 2021,
+   "link": "steam://rungameid/1229380",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard",
+     "pad"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "ez2on",
+   "title": "EZ2ON REBOOT : R",
+   "system": "wish",
+   "year": 2021,
+   "link": "steam://rungameid/1477590",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard",
+     "buttons",
+     "turntable"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "turntable controller support"
+    ]
+   }
+  },
+  {
+   "id": "vividstasis",
+   "title": "vivid/stasis",
+   "system": "wish",
+   "year": 2022,
+   "link": "steam://rungameid/2093940",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Free on Steam",
+    "free": true,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "beatsaber",
+   "title": "Beat Saber",
+   "system": "wish",
+   "year": 2019,
+   "link": "steam://rungameid/620980",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "motion"
+    ],
+    "players": "1",
+    "needs": "A VR headset (PC VR)",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "thumper",
+   "title": "Thumper",
+   "system": "wish",
+   "year": 2016,
+   "link": "steam://rungameid/356400",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard",
+     "motion"
+    ],
+    "players": "1",
+    "how": "VR optional",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "riftofthenecrodancer",
+   "title": "Rift of the NecroDancer",
+   "system": "wish",
+   "year": 2025,
+   "link": "steam://rungameid/2073250",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard",
+     "pad"
+    ],
+    "players": "1-2",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "local multiplayer"
+    ]
+   }
+  },
+  {
+   "id": "melatonin",
+   "title": "Melatonin",
+   "system": "wish",
+   "year": 2022,
+   "link": "steam://rungameid/1585220",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard",
+     "pad"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "taikorhythmfestival",
+   "title": "Taiko no Tatsujin: Rhythm Festival",
+   "system": "wish",
+   "year": 2024,
+   "link": "steam://rungameid/2288630",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "taiko",
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1-4 on one PC",
+    "how": "The Taiko drum controller (Hori, 0F0D:01B1/01B2) or a gamepad",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "which Taiko drums the PC version accepts"
+    ]
+   }
+  },
+  {
+   "id": "hifirush",
+   "title": "Hi-Fi RUSH",
+   "system": "wish",
+   "year": 2023,
+   "link": "steam://rungameid/1817230",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "calib": "Has an audio/video latency setting",
+    "sources": [
+     "its Steam store page"
+    ],
+    "unverified": [
+     "latency setting"
+    ]
+   }
+  },
+  {
+   "id": "groovecoaster",
+   "title": "Groove Coaster",
+   "system": "wish",
+   "year": 2018,
+   "link": "steam://rungameid/744060",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "pad",
+     "keyboard"
+    ],
+    "players": "1",
+    "how": "The home version of the arcade game",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "pataponreplay",
+   "title": "Patapon 1+2 Replay",
+   "system": "wish",
+   "year": 2025,
+   "link": "steam://rungameid/2383200",
+   "crt": false,
+   "get": {
+    "where": "Steam",
+    "how": "Buy it on Steam",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "sources": [
+     "its Steam store page"
+    ]
+   }
+  },
+  {
+   "id": "osu",
+   "title": "osu! / osu!mania",
+   "system": "pc",
+   "year": 2007,
+   "exe": "PC/osu/osu!.exe",
+   "url": "https://github.com/ppy/osu/releases",
+   "crt": false,
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "buttons",
+     "touch",
+     "pad"
+    ],
+    "players": "1 (online)",
+    "calib": "Settings > Audio has an audio offset and an offset wizard",
+    "how": "osu!lazer: the full .nupkg from its GitHub release, lib/app unzipped into PC/osu. Its songs and settings go in %APPDATA%/osu. osu!mania (4-7 keys) suits keyboards and button controllers",
+    "sources": [
+     "github.com/ppy/osu"
+    ],
+    "unverified": [
+     "setting names"
+    ]
+   }
+  },
+  {
+   "id": "clonehero",
+   "title": "Clone Hero",
+   "system": "pc",
+   "year": 2017,
+   "exe": "PC/CloneHero/Clone Hero.exe",
+   "url": "https://clonehero.net",
+   "crt": false,
+   "play": {
+    "best": [
+     "guitar",
+     "drums"
+    ],
+    "ok": [
+     "keyboard",
+     "pad",
+     "mic"
+    ],
+    "players": "Several on one PC",
+    "needs": "Songs are not included: put song folders in PC/CloneHero/Songs (or set the folder in Settings)",
+    "calib": "Settings > Calibration (audio and video)",
+    "how": "CloneHero-Win-x64.zip from clonehero.net unzipped into PC/CloneHero",
+    "sources": [
+     "clonehero.net"
+    ],
+    "unverified": [
+     "calibration menu"
+    ]
+   }
+  },
+  {
+   "id": "fnf",
+   "title": "Friday Night Funkin'",
+   "system": "pc",
+   "year": 2020,
+   "exe": "PC/Funkin/Funkin.exe",
+   "url": "https://ninja-muffin24.itch.io/funkin",
+   "crt": false,
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1",
+    "how": "Download the Windows zip from its itch.io page and unzip it into PC/Funkin",
+    "unverified": [
+     "the name of the exe inside the zip"
+    ]
+   }
+  },
+  {
+   "id": "itgmania",
+   "title": "ITGmania (StepMania)",
+   "system": "pc",
+   "year": 2022,
+   "exe": "PC/ITGmania/Program/ITGmania.exe",
+   "url": "https://github.com/itgmania/itgmania/releases",
+   "crt": false,
+   "play": {
+    "best": [
+     "dancepad"
+    ],
+    "ok": [
+     "keyboard",
+     "pad"
+    ],
+    "players": "1-2",
+    "needs": "Songs (simfile packs) are not included: put pack folders in PC/ITGmania/Songs",
+    "calib": "Options has global offset and visual delay settings",
+    "how": "The PC dance game. The portable zip (ITGmania-x-portable.zip) unzipped into PC/ITGmania; it keeps its settings there",
+    "sources": [
+     "github.com/itgmania/itgmania"
+    ]
+   }
+  },
+  {
+   "id": "ultrastar",
+   "title": "UltraStar Deluxe",
+   "system": "pc",
+   "year": 2007,
+   "exe": "PC/UltraStarDeluxe/ultrastardx.exe",
+   "url": "https://github.com/UltraStar-Deluxe/USDX/releases",
+   "crt": false,
+   "play": {
+    "best": [
+     "mic"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1-6 (one microphone each)",
+    "needs": "Songs: UltraStar song folders in PC/UltraStarDeluxe/songs, or another folder set in its config.ini (SongDir1=)",
+    "calib": "Options > Record sets the microphone and its delay",
+    "how": "The portable zip unzipped into PC/UltraStarDeluxe",
+    "sources": [
+     "usdx.eu"
+    ],
+    "unverified": [
+     "menu names"
+    ]
+   }
+  },
+  {
+   "id": "rotaeno",
+   "title": "Rotaeno",
+   "system": "wish",
+   "year": 2023,
+   "crt": false,
+   "get": {
+    "where": "Switch or phones",
+    "how": "Not found on Steam: on Switch (Eden) or iOS/Android",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "motion"
+    ],
+    "ok": [
+     "touch",
+     "pad"
+    ],
+    "players": "1",
+    "how": "Made for tilting a phone; the Switch version uses the controller's motion",
+    "unverified": [
+     "Switch motion controls in Eden"
+    ]
+   }
+  },
+  {
+   "id": "ravon",
+   "title": "RAVON",
+   "system": "wish",
+   "crt": false,
+   "get": {
+    "where": "?",
+    "how": "Not found on Steam or elsewhere in my search: tell me where it comes from",
+    "free": null,
+    "group": "pc"
+   },
+   "play": {
+    "best": [
+     "keyboard"
+    ],
+    "players": "?"
+   }
+  },
+  {
+   "id": "arcaea",
+   "title": "Arcaea",
+   "system": "wish",
+   "year": 2017,
+   "crt": false,
+   "get": {
+    "where": "Switch or phones",
+    "how": "Switch (Eden) or iOS/Android; not on Steam",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "theatrhythmfbl",
+   "title": "Theatrhythm Final Bar Line",
+   "system": "wish",
+   "year": 2023,
+   "crt": false,
+   "get": {
+    "where": "Switch or PS4",
+    "how": "Switch game file (.nsp or .xci; Eden can't read .nsz) into ROMs/switch; runs in Eden",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1-4 (local co-op)"
+   }
+  },
+  {
+   "id": "p5dancing",
+   "title": "Persona 5: Dancing in Starlight",
+   "system": "wish",
+   "year": 2018,
+   "crt": false,
+   "get": {
+    "where": "PS4 or PS Vita",
+    "how": "No emulator in this folder runs PS4 or Vita games well enough: not playable here for now",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "sambapartycentral",
+   "title": "Samba de Amigo: Party Central",
+   "system": "wish",
+   "year": 2023,
+   "crt": false,
+   "get": {
+    "where": "Switch",
+    "how": "Switch game file (.nsp or .xci; Eden can't read .nsz) into ROMs/switch; runs in Eden (motion controls)",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "motion"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1-4",
+    "unverified": [
+     "motion controls in Eden"
+    ]
+   }
+  },
+  {
+   "id": "rhythmheavenmegamix",
+   "title": "Rhythm Heaven Megamix",
+   "system": "wish",
+   "year": 2016,
+   "crt": false,
+   "get": {
+    "where": "3DS",
+    "how": "3DS game file: a 3DS emulator (Azahar, in ES-DE) would be copied here once the game is",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "ok": [
+     "touch"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "rhythmthief",
+   "title": "Rhythm Thief & the Emperor's Treasure",
+   "system": "wish",
+   "year": 2012,
+   "crt": false,
+   "get": {
+    "where": "3DS",
+    "how": "3DS game file, as Rhythm Heaven Megamix",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "projectsekai",
+   "title": "Project Sekai: Colorful Stage!",
+   "system": "wish",
+   "year": 2020,
+   "crt": false,
+   "get": {
+    "where": "Phones",
+    "how": "iOS/Android only: no PC version",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1-5 (online)"
+   }
+  },
+  {
+   "id": "rhythmheavengroove",
+   "title": "Rhythm Heaven Groove",
+   "system": "wish",
+   "year": 2026,
+   "crt": false,
+   "get": {
+    "where": "Switch",
+    "how": "Switch game file (.nsp or .xci; Eden can't read .nsz) into ROMs/switch; runs in Eden",
+    "free": null,
+    "group": "console"
+   },
+   "play": {
+    "best": [
+     "pad"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "sdvx",
+   "title": "SOUND VOLTEX EXCEED GEAR",
+   "system": "wish",
+   "year": 2021,
+   "url": "https://p.eagate.573.jp/game/eacsdvx/vi/",
+   "crt": false,
+   "get": {
+    "where": "Konami (PC)",
+    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "buttons"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "how": "Six buttons and two knobs"
+   }
+  },
+  {
+   "id": "ddrgrandprix",
+   "title": "DanceDanceRevolution GRAND PRIX",
+   "system": "wish",
+   "year": 2019,
+   "url": "https://p.eagate.573.jp/game/eacddr/konaddr/",
+   "crt": false,
+   "get": {
+    "where": "Konami (PC)",
+    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan. Also here: DDR 2nd Mix (MAME, needs its disc) and ITGmania",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "dancepad"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1-2",
+    "how": "Konami sells its own DDR controller for it"
+   }
+  },
+  {
+   "id": "iidxinfinitas",
+   "title": "beatmania IIDX INFINITAS",
+   "system": "wish",
+   "year": 2015,
+   "url": "https://p.eagate.573.jp/game/infinitas/2/",
+   "crt": false,
+   "get": {
+    "where": "Konami (PC)",
+    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "turntable"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "how": "Seven keys and a turntable"
+   }
+  },
+  {
+   "id": "popnlively",
+   "title": "pop'n music Lively",
+   "system": "wish",
+   "year": 2022,
+   "crt": false,
+   "get": {
+    "where": "Konami (PC)",
+    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan (listed by a third-party page, not checked on Konami's site)",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "buttons"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1",
+    "how": "Nine big buttons"
+   }
+  },
+  {
+   "id": "gitadora",
+   "title": "GITADORA (konaste)",
+   "system": "wish",
+   "year": 2023,
+   "crt": false,
+   "get": {
+    "where": "Konami (PC)",
+    "how": "Konami's PC version (konaste): needs a Konami ID and e-amusement subscription, made for Japan (listed by a third-party page, not checked on Konami's site)",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "guitar",
+     "drums"
+    ],
+    "ok": [
+     "keyboard"
+    ],
+    "players": "1"
+   }
+  },
+  {
+   "id": "taikoarcade",
+   "title": "Taiko no Tatsujin (arcade)",
+   "system": "wish",
+   "year": 2011,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "The arcade versions run in TeknoParrot (in ArcadeRacers) and need the arcade game files, which aren't here. At home: Taiko no Tatsujin: Rhythm Festival (Steam, its own card)",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "taiko"
+    ],
+    "ok": [
+     "pad"
+    ],
+    "players": "1-2"
+   }
+  },
+  {
+   "id": "chunithm",
+   "title": "CHUNITHM",
+   "system": "wish",
+   "year": 2015,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "Arcade only: no home or PC version found",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "buttons"
+    ],
+    "players": "1-2"
+   }
+  },
+  {
+   "id": "maimaidx",
+   "title": "maimai DX",
+   "system": "wish",
+   "year": 2019,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "Arcade only: no home or PC version found",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1-2"
+   }
+  },
+  {
+   "id": "jubeat",
+   "title": "jubeat",
+   "system": "wish",
+   "year": 2008,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "Arcade only: no PC version found",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1-2"
+   }
+  },
+  {
+   "id": "wacca",
+   "title": "WACCA",
+   "system": "wish",
+   "year": 2019,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "Arcade only; its online service ended on 31 August 2022",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "touch"
+    ],
+    "players": "1-2"
+   }
+  },
+  {
+   "id": "dancerush",
+   "title": "DANCERUSH STARDOM",
+   "system": "wish",
+   "year": 2018,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "Arcade only: no home version found",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "dancepad"
+    ],
+    "players": "1-2"
+   }
+  },
+  {
+   "id": "museca",
+   "title": "MÚSECA",
+   "system": "wish",
+   "year": 2015,
+   "crt": false,
+   "get": {
+    "where": "Arcade",
+    "how": "Arcade only: no home version found",
+    "free": null,
+    "group": "arcade"
+   },
+   "play": {
+    "best": [
+     "buttons"
+    ],
+    "players": "1-2"
+   }
+  }
+ ]
+}
